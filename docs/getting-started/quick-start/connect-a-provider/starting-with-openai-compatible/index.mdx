@@ -48,7 +48,7 @@ Saving a connection does not test it. Clicking the **Verify Connection** button 
 |---|---|---|
 | Anthropic | Yes, built-in compatibility layer | Auto-detection works |
 | GitHub Models | No, uses non-standard path | Add model IDs manually to the whitelist |
-| Perplexity | No, endpoint doesn't exist | Add model IDs manually to the whitelist |
+| Perplexity | Yes, at `https://api.perplexity.ai/v1` | Auto-detection works |
 | MiniMax | No, endpoint doesn't exist | Add model IDs manually to the whitelist |
 | OpenRouter | Yes, but returns thousands of models | Strongly recommend adding a filtered allowlist |
 | Vercel AI Gateway | Yes | Auto-detection works; filtering is recommended if you only want specific gateway models |
@@ -176,16 +176,17 @@ Each connection has a **toggle switch** that lets you enable or disable it witho
   </TabItem>
   <TabItem value="perplexity" label="Perplexity">
 
-  **Perplexity** offers search-augmented AI models via an OpenAI-compatible chat completions endpoint.
+  **Perplexity** offers the Agent API, an OpenAI Responses-compatible endpoint that runs models from several providers.
 
   | Setting | Value |
   |---|---|
-  | **URL** | `https://api.perplexity.ai` |
+  | **URL** | `https://api.perplexity.ai/v1` |
+  | **API Type** | **Responses** |
   | **API Key** | Your API key from [perplexity.ai/settings](https://www.perplexity.ai/settings) (under API tab) |
-  | **Model IDs** | **Required**, add manually (e.g., `sonar-pro`, `sonar-reasoning-pro`, `sonar-deep-research`) |
+  | **Model IDs** | Auto-detected (e.g., `openai/gpt-5.4-mini`, `anthropic/claude-sonnet-4-6`) |
 
   :::caution
-  Perplexity does **not** have a `/models` endpoint. You must manually add model IDs to the allowlist. Some Perplexity models may also reject certain parameters like `stop` or `frequency_penalty`.
+  Perplexity returns a 400 error for the **Seed** and **Reasoning Effort** Advanced Params, because they are not Responses API fields. Leave both unset for Perplexity models.
   :::
 
   </TabItem>
